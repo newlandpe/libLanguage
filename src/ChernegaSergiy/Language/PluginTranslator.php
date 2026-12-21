@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 namespace ChernegaSergiy\Language;
 
+use ChernegaSergiy\Language\Format\MessageFormatter;
 use InvalidArgumentException;
-use MessageFormatter;
 use pocketmine\command\CommandSender;
 use pocketmine\player\Player;
 use pocketmine\plugin\PluginBase;
@@ -87,15 +87,10 @@ class PluginTranslator implements TranslatorInterface {
 
         // Process internal placeholders
         if (str_contains($translation, '{')) {
-            // Use ICU MessageFormat for advanced formatting
-            $formatter = new MessageFormatter($locale, $translation);
-            $translation = $formatter->format($args);
-            if ($formatter->getErrorMessage() !== '') {
-                // Fallback to key if formatting failed
-                $translation = $key;
-            }
-        } else {
-            // Legacy simple replacement
+            $translation = MessageFormatter::format($locale, $translation, $args);
+        }
+
+        if ($args !== [] && str_contains($translation, '%')) {
             foreach ($args as $placeholder => $value) {
                 $translation = str_replace('%' . $placeholder . '%', (string)$value, $translation);
             }
