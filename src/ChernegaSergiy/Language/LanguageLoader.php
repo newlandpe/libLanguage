@@ -38,9 +38,6 @@ class LanguageLoader {
                     } else {
                         $config = new Config($file, Config::YAML);
                         $data = $config->getAll();
-                        if (!is_array($data)) {
-                            continue;
-                        }
                     }
 
                     if (empty($data)) {
