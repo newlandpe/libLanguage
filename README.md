@@ -23,8 +23,8 @@ projects:
         version: ^0.1 # Use the latest version or a specific one
 ```
 
-> [!WARNING]
-> This library requires the PHP `intl` extension for ICU MessageFormat support. Ensure it's installed on your server (usually available by default in most PHP distributions).
+> [!NOTE]
+> `libLanguage` includes a built-in pure-PHP ICU MessageFormat engine (`{placeholder}`, `plural` with CLDR rules, `select`, and legacy `%placeholder%`). No external PHP extensions are required (`ext-intl` is not needed), so it works out of the box on standard PocketMine-MP and Axolotl-PM builds.
 
 ## Architecture
 
