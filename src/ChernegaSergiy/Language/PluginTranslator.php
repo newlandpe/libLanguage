@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace ChernegaSergiy\Language;
 
 use ChernegaSergiy\Language\Format\MessageFormatter;
-use InvalidArgumentException;
 use pocketmine\command\CommandSender;
 use pocketmine\player\Player;
 use pocketmine\plugin\PluginBase;
@@ -31,9 +30,6 @@ class PluginTranslator implements TranslatorInterface {
         $this->defaultLocale = $defaultLocale;
 
         foreach ($languages as $language) {
-            if (!$language instanceof Language) {
-                throw new InvalidArgumentException("Expected an array of Language objects.");
-            }
             $this->translations[$language->getLocale()] = $this->flattenArray($language->getTranslations());
         }
 
@@ -101,8 +97,11 @@ class PluginTranslator implements TranslatorInterface {
             $pluginManager = $this->plugin->getServer()->getPluginManager();
             $placeholderApi = $pluginManager->getPlugin("PlaceholderAPI");
             if ($placeholderApi !== null && $placeholderApi->isEnabled()) {
-                /** @noinspection PhpUndefinedMethodInspection */
-                $translation = $placeholderApi->parsePlaceholders($translation, $sender);
+                $parse = [$placeholderApi, 'parsePlaceholders'];
+                if (is_callable($parse)) {
+                    /** @var callable(string, Player): string $parse */
+                    $translation = $parse($translation, $sender);
+                }
             }
         }
 
