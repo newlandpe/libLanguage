@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace ChernegaSergiy\Language\Format;
+namespace Newlandpe\Language\Format;
 
 use function abs;
 use function explode;

@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace ChernegaSergiy\Language;
+namespace Newlandpe\Language;
 
-use ChernegaSergiy\Language\Format\MessageFormatter;
+use Newlandpe\Language\Format\MessageFormatter;
 use pocketmine\command\CommandSender;
 use pocketmine\player\Player;
 use pocketmine\plugin\PluginBase;

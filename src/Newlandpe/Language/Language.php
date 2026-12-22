@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace ChernegaSergiy\Language;
+namespace Newlandpe\Language;
 
 final class Language {
 
