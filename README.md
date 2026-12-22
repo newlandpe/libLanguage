@@ -48,9 +48,9 @@ In your plugin's `onEnable()` method, you can use `LanguageLoader` to load your 
 
 namespace MyPlugin;
 
-use ChernegaSergiy\Language\LanguageLoader;
-use ChernegaSergiy\Language\PluginTranslator;
-use ChernegaSergiy\Language\TranslatorInterface;
+use Newlandpe\Language\LanguageLoader;
+use Newlandpe\Language\PluginTranslator;
+use Newlandpe\Language\TranslatorInterface;
 use pocketmine\plugin\PluginBase;
 
 class MyPlugin extends PluginBase {
@@ -122,7 +122,7 @@ item:
 
 ## API Reference
 
-### `ChernegaSergiy\Language\PluginTranslator`
+### `Newlandpe\Language\PluginTranslator`
 
 The concrete implementation of `TranslatorInterface` used by plugins.
 
@@ -135,25 +135,25 @@ The concrete implementation of `TranslatorInterface` used by plugins.
 - `getDefaultLocale(): string`: Returns the locale currently used as a fallback.
 - `hasTranslation(string $locale, string $key): bool`: Checks whether a translation key exists for a given locale.
 
-### `ChernegaSergiy\Language\LanguageLoader`
+### `Newlandpe\Language\LanguageLoader`
 
 A utility class to load language files.
 
 - `static loadFromDirectory(string $directory): array`: Loads all `.yml`, `.yaml`, and `.json` files with valid locale names from a directory and returns an array of `Language` objects.
 
-### `ChernegaSergiy\Language\LocaleProvider`
+### `Newlandpe\Language\LocaleProvider`
 
 An interface for components that expose their own `LocaleResolverInterface`, useful when a plugin wants to share a single locale resolution strategy across multiple translators.
 
 - `getLocaleResolver(): LocaleResolverInterface`: Returns the locale resolver associated with the implementing component.
 
-### `ChernegaSergiy\Language\LocaleResolverInterface`
+### `Newlandpe\Language\LocaleResolverInterface`
 
 An interface for resolving a player's locale.
 
 - `resolve(Player $player): string`: Resolves and returns the locale string for a given player.
 
-### `ChernegaSergiy\Language\Language`
+### `Newlandpe\Language\Language`
 
 A data class representing a single language's translations.
 
