@@ -20,7 +20,7 @@ projects:
     type: "plugin"
     libs:
       - src: newlandpe/libLanguage/libLanguage
-        version: ^0.2 # Use the latest version or a specific one
+        version: ^0.3.0 # Use the latest version or a specific one
 ```
 
 > [!NOTE]
