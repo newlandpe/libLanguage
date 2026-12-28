@@ -32,7 +32,7 @@ The `libLanguage` virion is built around a modular and extensible architecture, 
 
 - **`PluginTranslator`**: The primary class used by your plugin. It handles translations, placeholder replacement (including PlaceholderAPI), and locale resolution.
 - **`LanguageLoader`**: A utility class to easily load translation files (YAML/JSON) from your plugin's resources or data folder. The locale name is taken directly from the file name (e.g., `en_US.yml`, `pirate.yml`), so any locale identifier your plugin needs is supported.
-- **`LocaleResolverInterface` & `DefaultLocaleResolver`**: Defines how a player's locale is determined. By default, it uses `Player::getLocale()`.
+- **`LocaleResolverInterface` & `DefaultLocaleResolver`**: Defines how a player's locale is determined. By default, `DefaultLocaleResolver` checks an enabled `LanguageManager` plugin (`getPlayerLocale(Player)`) first and falls back to `Player::getLocale()`.
 - **`Language`**: A simple data class representing a specific locale and its translations.
 
 This architecture ensures per-plugin language isolation, preventing conflicts between translations from different plugins.
