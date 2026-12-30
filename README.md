@@ -1,6 +1,4 @@
-# libLanguage Virion
-
-[![Build](https://github.com/newlandpe/libLanguage/actions/workflows/build.yml/badge.svg)](https://github.com/newlandpe/libLanguage/actions/workflows/build.yml)
+# <img src=".github/logo.png" align="right" width="128" alt="libLanguage logo">libLanguage Virion [![Build](https://github.com/newlandpe/libLanguage/actions/workflows/build.yml/badge.svg)](https://github.com/newlandpe/libLanguage/actions/workflows/build.yml)
 
 `libLanguage` is a powerful and flexible language abstraction library designed for PocketMine-MP plugins. It provides a convenient way to manage multiple language translations within your plugin, allowing for easy localization of messages, commands, and other text-based content.
 
